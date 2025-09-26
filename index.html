@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flirtify - Chat de Vídeo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="home-screen" class="screen active">
+        <header class="top-header">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <span>flirtify</span>
+            </div>
+            <div class="actions">
+                <button class="subscribe-btn">Comprar subscrição</button>
+                <i class="fas fa-cog"></i>
+                <div class="profile-icon">R</div>
+            </div>
+        </header>
+        <div class="welcome-section">
+            <div class="logo-circle">
+                <i class="fas fa-comments"></i>
+            </div>
+            <h1>Bem-vindo/a ao Chat de<br>Vídeo Aleatório</h1>
+        </div>
+        <div class="action-buttons">
+            <button class="action-btn primary" id="start-chat">
+                <i class="fas fa-play-circle"></i> Iniciar chat
+            </button>
+            <button class="action-btn secondary">
+                <i class="fas fa-circle-play"></i> Ver stories
+            </button>
+            <button class="action-btn secondary">
+                <i class="fas fa-heart"></i> Meus favoritos
+            </button>
+        </div>
+        <div class="tabs-container">
+            <div class="tab active">Favoritos</div>
+            <div class="tab">Histórico do Chat</div>
+        </div>
+        <div class="tab-content">
+            <i class="fas fa-star empty-icon"></i>
+            <p class="empty-text">Os meus favoritos online</p>
+            <p class="empty-subtext">A lista dos seus utilizadores favoritos online está aqui</p>
+        </div>
+        <footer class="footer">
+            <div class="footer-links">
+                <div class="column">
+                    <span>Política de Privacidade</span>
+                    <span>Termos de Uso</span>
+                    <span>Lista de comparações</span>
+                    <span>Versão Desktop</span>
+                </div>
+                <div class="column">
+                    <span>Fala com Estranhos</span>
+                    <span>Reportar conteúdo</span>
+                </div>
+            </div>
+            <p class="contact">Contacte-nos: support@flirtify.com</p>
+            <div class="rta-section">
+                <div class="rta-box">RTA</div>
+                <p>Declaração de conformidade com os requisitos de manutenção de registos 18 U.S.C. 2257</p>
+            </div>
+            <p class="company-info">AmuzelT Ltd, Arch. Makariou III, 132, Limassol, Cyprus. Registration number: HE 451567</p>
+            <p class="copyright">© 2025, Flirtify</p>
+        </footer>
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Página Inicial</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-circle-play"></i>
+                <span>Histórias</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-envelope"></i>
+                <span>Mensagens</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-history"></i>
+                <span>Histórico do Chat</span>
+            </a>
+        </nav>
+    </div>
+
+    <div id="buy-minutes-screen" class="modal-overlay">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3>Compre mais minutos</h3>
+                <span class="close-btn" onclick="closeBuyMinutesScreen()">&times;</span>
+            </header>
+            <div class="offer-header">
+                <p>Oferta especial para você</p>
+                <p class="discount">POUPE 50%</p>
+            </div>
+            <div class="purchase-options">
+                <div class="option-card">
+                    <span class="original-price">R$ 31,80</span>
+                    <span class="discount-price">R$ 15,90</span>
+                    <span class="minutes">10 minutos</span>
+                    <a href="[LINK_DE_PAGAMENTO_10MIN]" class="buy-btn">Comprar</a>
+                </div>
+                <div class="option-card">
+                    <span class="original-price">R$ 51,80</span>
+                    <span class="discount-price">R$ 25,90</span>
+                    <span class="minutes">20 minutos</span>
+                    <a href="[LINK_DE_PAGAMENTO_20MIN]" class="buy-btn">Comprar</a>
+                </div>
+                <div class="option-card">
+                    <span class="original-price">R$ 71,80</span>
+                    <span class="discount-price">R$ 35,90</span>
+                    <span class="minutes">30 minutos</span>
+                    <a href="[LINK_DE_PAGAMENTO_30MIN]" class="buy-btn">Comprar</a>
+                </div>
+            </div>
+            <p class="disclaimer">
+                Os pagamentos são processados com segurança.<br>
+                Os minutos são adicionados instantaneamente após a confirmação.
+            </p>
+        </div>
+    </div>
+    
+    <div id="end-trial-message-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Seus minutos de teste acabaram.</h2>
+            <p>Adquira mais minutos para continuar conversando.</p>
+            <button id="acquire-minutes-btn" class="btn btn-primary">Adquirir minutos</button>
+        </div>
+    </div>
+
+    <div id="chat-screen" class="screen">
+        <header class="top-header chat-header">
+            <a href="#" class="back-btn"><i class="fas fa-chevron-left"></i> Página principal</a>
+            <div class="actions">
+                <button class="subscribe-btn">Comprar subscrição</button>
+                <i class="fas fa-cog"></i>
+                <div class="profile-icon">R</div>
+            </div>
+        </header>
+        <div class="video-container">
+            <video id="user-video" autoplay muted playsinline></video>
+        </div>
+        <div class="chat-controls">
+            <div class="control-buttons">
+                <button class="control-btn" id="mic-btn"><i class="fas fa-microphone"></i></button>
+                <button class="control-btn" id="video-btn"><i class="fas fa-video"></i></button>
+                <button class="control-btn"><i class="fas fa-volume-up"></i></button>
+                <button class="control-btn" id="settings-btn"><i class="fas fa-cog"></i></button>
+            </div>
+        </div>
+        <button class="match-btn">Encontra um match</button>
+        <div id="camera-settings-menu" class="settings-menu">
+            <h4>Selecione sua câmera</h4>
+            <div class="settings-list" id="camera-options"></div>
+            <button class="close-settings" onclick="closeSettingsMenu()">Fechar</button>
+        </div>
+        <footer class="footer">
+            <div class="footer-links">
+                <div class="column"><span>Política de Privacidade</span><span>Termos de Uso</span><span>Lista de comparações</span><span>Versão Desktop</span></div>
+                <div class="column"><span>Fala com Estranhos</span><span>Reportar conteúdo</span></div>
+            </div>
+            <p class="contact">Contacte-nos: support@flirtify.com</p>
+            <div class="rta-section"><div class="rta-box">RTA</div><p>Declaração de conformidade com os requisitos de manutenção de registos 18 U.S.C. 2257</p></div>
+            <p class="company-info">AmuzelT Ltd, Arch. Makariou III, 132, Limassol, Cyprus. Registration number: HE 451567</p>
+            <p class="copyright">© 2025, Flirtify</p>
+        </footer>
+    </div>
+    
+    <div id="loading-screen" class="screen">
+        <header class="top-header chat-header">
+            <a href="#" class="back-btn"><i class="fas fa-chevron-left"></i> Página principal</a>
+            <div class="actions">
+                <button class="subscribe-btn">Comprar subscrição</button>
+                <i class="fas fa-cog"></i>
+                <div class="profile-icon">R</div>
+            </div>
+        </header>
+        <div class="loading-content">
+            <div class="loading-dots">
+                <span></span><span></span><span></span>
+            </div>
+            <h3>A preparar o seu stream de vídeo...</h3>
+            <button class="stop-search-btn">Parar de pesquisar</button>
+        </div>
+        <div class="user-video-mini">
+            <video id="user-video-mini" autoplay muted playsinline></video>
+        </div>
+        <div class="chat-controls">
+            <div class="control-buttons">
+                <button class="control-btn"><i class="fas fa-microphone"></i></button>
+                <button class="control-btn"><i class="fas fa-video"></i></button>
+                <button class="control-btn"><i class="fas fa-volume-up"></i></button>
+                <button class="control-btn"><i class="fas fa-cog"></i></button>
+            </div>
+            <div class="navigation-buttons">
+                <button class="nav-btn stop">Parar</button>
+                <button class="nav-btn next">Seguinte <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+        <footer class="footer"></footer>
+    </div>
+
+    <div id="match-screen" class="screen">
+        <header class="top-header chat-header">
+            <a href="#" class="back-btn"><i class="fas fa-chevron-left"></i> Página principal</a>
+            <div class="actions">
+                <button class="subscribe-btn">Comprar subscrição</button>
+                <i class="fas fa-cog"></i>
+                <div class="profile-icon">R</div>
+            </div>
+        </header>
+        <div class="match-video-container">
+            <video id="match-video" playsinline></video>
+            <div class="user-info">
+                <img id="match-avatar" src="https://via.placeholder.com/50" alt="Avatar">
+                <div class="user-details">
+                    <span id="match-name"></span>
+                    <span id="match-id"></span>
+                </div>
+            </div>
+            <div class="mini-cam-container">
+                <video id="mini-user-video" autoplay muted playsinline></video>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <input id="chat-input" type="text" placeholder="Escreva a sua mensagem">
+            <i id="send-btn" class="fas fa-paper-plane"></i>
+        </div>
+
+        <div class="chat-controls">
+            <div class="control-buttons">
+                <button class="control-btn"><i class="fas fa-microphone"></i></button>
+                <button class="control-btn"><i class="fas fa-video"></i></button>
+                <button class="control-btn"><i class="fas fa-volume-up"></i></button>
+                <button class="control-btn"><i class="fas fa-cog"></i></button>
+            </div>
+            <div class="navigation-buttons">
+                <button class="nav-btn stop">Parar</button>
+                <button class="nav-btn next">Seguinte <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+        <footer class="footer"></footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
